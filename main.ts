@@ -44,7 +44,7 @@ function createWindow(): void {
     mainWindow.show();
   });
 
-  mainWindow.loadURL("https://app.stock.5minsago.com");
+  mainWindow.loadURL("https://app.ezitbox.com");
 
   mainWindow.webContents.setWindowOpenHandler(({ url }: { url: string }) => {
     shell.openExternal(url);
@@ -56,15 +56,15 @@ function createWindow(): void {
       {
         label: app.getName(),
         submenu: [
-          { role: "about", label: "출고오분전 정보" },
+          { role: "about", label: "EZIT 정보" },
           { type: "separator" },
           { role: "services", label: "서비스" },
           { type: "separator" },
-          { role: "hide", label: "출고오분전 숨기기" },
+          { role: "hide", label: "EZIT 숨기기" },
           { role: "hideOthers", label: "다른 앱 숨기기" },
           { role: "unhide", label: "모두 보기" },
           { type: "separator" },
-          { role: "quit", label: "출고오분전 종료" },
+          { role: "quit", label: "EZIT 종료" },
         ],
       },
       {
@@ -126,7 +126,7 @@ app.on("web-contents-created", (_event: any, contents: any) => {
     "will-navigate",
     (navigationEvent: any, navigationUrl: string) => {
       const parsedUrl: URL = new URL(navigationUrl);
-      if (parsedUrl.origin !== "https://app.stock.5minsago.com") {
+      if (parsedUrl.origin !== "https://app.ezitbox.com") {
         navigationEvent.preventDefault();
       }
     }

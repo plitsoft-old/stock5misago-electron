@@ -15,7 +15,7 @@ export default {
     }
   ],
   packagerConfig: {
-    appBundleId: "com.plitsoft.stock5minsago",
+    appBundleId: "com.plitsoft.ezit",
     osxSign: {
       identity: process.env.DEVELOPER_ID_APPLICATION
     },
@@ -34,7 +34,7 @@ export default {
       name: '@electron-forge/maker-squirrel',
       platforms: ['win32'],
       config: {
-        name: "StockApp5MinAgo"
+        name: "EZIT"
       },
     },
     {

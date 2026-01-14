@@ -1,7 +1,9 @@
-name: PR Check
+name: PR Check (EZIT)
 
 on:
   pull_request:
+    branches:
+      - ezit
     types: [opened, synchronize, reopened, labeled, unlabeled]
 
 jobs:

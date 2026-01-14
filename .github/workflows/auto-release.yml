@@ -1,9 +1,9 @@
-name: Auto Release
+name: Auto Release (EZIT)
 
 on:
   push:
     branches:
-      - main
+      - ezit
 
 jobs:
   auto-release:
@@ -191,16 +191,16 @@ jobs:
           EOF
           )"
           
-          # 태그 생성
-          NEW_TAG="v$NEW_VERSION"
+          # 태그 생성 (ezit 전용 prefix)
+          NEW_TAG="ezit-v$NEW_VERSION"
           git tag $NEW_TAG
-          
+
           # 푸시
-          echo "🔄 Pushing version bump commit to main..."
-          if git push origin main; then
+          echo "🔄 Pushing version bump commit to ezit..."
+          if git push origin ezit; then
             echo "✅ Version bump commit pushed successfully"
           else
-            echo "❌ Failed to push version bump commit to main"
+            echo "❌ Failed to push version bump commit to ezit"
             echo "This might be due to branch protection rules"
             exit 1
           fi

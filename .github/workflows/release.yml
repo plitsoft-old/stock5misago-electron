@@ -1,16 +1,16 @@
-name: Release
+name: Release (EZIT)
 
 on:
   workflow_dispatch:
   push:
     tags:
-      - "v*"
+      - "ezit-v*"
   workflow_run:
-    workflows: ["Auto Release"]
+    workflows: ["Auto Release (EZIT)"]
     types:
       - completed
     branches:
-      - main
+      - ezit
 
 jobs:
   release:
@@ -32,6 +32,8 @@ jobs:
     steps:
       - name: Check out Git repository
         uses: actions/checkout@v4
+        with:
+          ref: ezit
 
       - name: Install Node.js
         uses: actions/setup-node@v4
